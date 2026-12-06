@@ -57,7 +57,7 @@ button {
 }
 
 .en-tete {
-    background: linear-gradient(105deg, #7ad8f5, #908cf4);
+    background: #7ad8f5;
     border-bottom: 1px solid #252b951f;
 }
 
@@ -206,4 +206,104 @@ button {
     color: var(--texte-discret);
     font-size: .875rem;
     text-align: center;
+}
+
+.navigation-formulaire {
+    margin: 0;
+}
+
+.navigation-deconnexion {
+    cursor: pointer;
+    background: #ffffff3d;
+}
+
+.zone-auth {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+.carte-auth {
+    width: min(100%, 28rem);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--bord);
+    border-radius: .9rem;
+    background: var(--surface);
+    box-shadow: 0 6px 20px #162c4e12;
+}
+
+.carte-auth h1 {
+    margin: 0 0 1.3rem;
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+.formulaire-auth {
+    display: grid;
+    gap: .4rem;
+}
+
+.formulaire-auth label {
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.formulaire-auth input:not([type="hidden"]) {
+    width: 100%;
+    min-height: 2.7rem;
+    margin-bottom: .6rem;
+    padding: .5rem .7rem;
+    border: 1px solid #9faec2;
+    border-radius: .45rem;
+    background: #fbfcff;
+    color: var(--encre);
+    font: inherit;
+}
+
+.auth-action {
+    min-height: 2.75rem;
+    margin-top: .2rem;
+    padding: .5rem .75rem;
+    border: 0;
+    border-radius: .45rem;
+    background: linear-gradient(105deg, #176b9b, #5b46aa);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.auth-action:hover {
+    filter: brightness(.92);
+}
+
+.auth-alternative {
+    margin: .95rem 0 0;
+    color: var(--texte-secondaire);
+    font-size: .9rem;
+}
+
+.auth-alternative a {
+    color: var(--accent);
+    font-weight: 650;
+    text-underline-offset: .15em;
+}
+
+.auth-message {
+    margin: 0 0 1rem;
+    padding: .6rem .75rem;
+    border-radius: .4rem;
+    font-size: .9rem;
+}
+
+.auth-erreur {
+    padding-inline-start: 1.7rem;
+    background: #fff0ef;
+    color: #882629;
+}
+
+.auth-succes {
+    background: #e7f6ec;
+    color: #245c3a;
 }
