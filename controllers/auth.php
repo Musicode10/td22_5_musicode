@@ -1,19 +1,10 @@
 <?php
 
-$methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if (!in_array($methode, ['GET', 'POST'], true) || ($page === 'logout' && $methode !== 'POST')) {
     header($page === 'logout' ? 'Allow: POST' : 'Allow: GET, POST');
     http_response_code(405);
     exit('Cette méthode n’est pas autorisée.');
 }
-
-$rediriger = static function (string $destination) use ($racine): never {
-    header('Location: ' . $racine . '/' . $destination, true, 303);
-    exit;
-};
-
-$champ = static fn (string $nom): string => is_string($_POST[$nom] ?? null) ? $_POST[$nom] : '';
-$csrfValide = $methode === 'POST' && hash_equals($csrf, $champ('csrf'));
 
 if ($page === 'logout') {
     if (!$csrfValide) {
@@ -54,22 +45,18 @@ $nom = trim($champ('nom_affichage'));
 $email = strtolower(trim($champ('email')));
 $motDePasse = $champ('mot_de_passe');
 
-if ($estInscription && preg_match('/\A[^\p{C}]{1,100}\z/u', $nom) !== 1) {
+require __DIR__ . '/validation_compte.php';
+
+if ($estInscription && !nomAffichageValide($nom)) {
     $erreurs[] = 'Saisis un nom d’affichage de 1 à 100 caractères.';
 }
 if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $erreurs[] = 'Saisis une adresse e-mail valide.';
 }
 
-$motDePasseValide = $motDePasse !== '' && strlen($motDePasse) <= 72 && !str_contains($motDePasse, "\0");
 if ($estInscription) {
-    if (!$motDePasseValide || preg_match('/.{8}/us', $motDePasse) !== 1) {
-        $erreurs[] = 'Le mot de passe doit contenir au moins 8 caractères et au plus 72 octets.';
-    }
-    if ($motDePasse !== $champ('confirmation')) {
-        $erreurs[] = 'Les deux mots de passe doivent correspondre.';
-    }
-} elseif (!$motDePasseValide) {
+    $erreurs = array_merge($erreurs, erreursNouveauMotDePasse($motDePasse, $champ('confirmation')));
+} elseif (!motDePasseValide($motDePasse)) {
     $erreurs[] = 'Saisis un mot de passe valide.';
 }
 
