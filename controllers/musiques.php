@@ -16,6 +16,8 @@ $formatDuree = static fn (int $secondes): string => sprintf('%02d:%02d', intdiv(
 try {
     if ($identifiantMusique === null) {
         $musiques = listerMusiques(connexionMusicode());
+        $musiqueAjoutee = !empty($_SESSION['ajout_musique']);
+        unset($_SESSION['ajout_musique']);
         $vue = 'catalogue';
         $titrePage = 'Catalogue des musiques';
         return;
