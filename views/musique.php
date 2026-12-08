@@ -14,5 +14,8 @@
                 <dd><time datetime="PT<?= $duree ?>S"><?= $formatDuree($duree) ?></time></dd>
             </div>
         </dl>
+        <div class="fiche-actions">
+            <?php require __DIR__ . '/ajout_bibliotheque.php'; ?>
+        </div>
     </article>
 </main>
