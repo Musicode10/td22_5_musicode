@@ -35,6 +35,7 @@
                     <?php if ($vue === 'catalogue' || $vue === 'ajout_musique'): ?>
                         <a class="navigation-item" href="<?= $echapper($racine) ?>/musics/new"<?= $page === 'musics/new' ? ' aria-current="page"' : '' ?>>Ajouter une musique</a>
                     <?php endif; ?>
+                    <a class="navigation-item" href="<?= $echapper($racine) ?>/library"<?= $page === 'library' ? ' aria-current="page"' : '' ?>>Ma bibliothèque</a>
                     <a class="navigation-item" href="<?= $echapper($racine) ?>/account"<?= $page === 'account' ? ' aria-current="page"' : '' ?>>Mon compte</a>
                     <form class="navigation-formulaire" action="<?= $echapper($racine) ?>/logout" method="post">
                         <input type="hidden" name="csrf" value="<?= $echapper($csrf) ?>">

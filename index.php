@@ -23,6 +23,7 @@ if (ctype_digit($page) && is_file(__DIR__ . '/controllers/single.php')) {
 }
 
 $echapper = static fn (string $valeur): string => htmlspecialchars($valeur, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$formatDuree = static fn (int $secondes): string => sprintf('%02d:%02d', intdiv($secondes, 60), $secondes % 60);
 $rediriger = static function (string $destination) use ($racine): never {
     header('Location: ' . $racine . '/' . $destination, true, 303);
     exit;
@@ -60,6 +61,10 @@ if (in_array($page, $routesAuth, true)) {
     $vue = 'ajout_musique';
     $titrePage = 'Ajouter une musique';
     require __DIR__ . '/controllers/ajout_musique.php';
+} elseif ($page === 'library') {
+    $vue = 'bibliotheque';
+    $titrePage = 'Ma bibliothèque';
+    require __DIR__ . '/controllers/bibliotheque.php';
 } elseif ($page === '' || $page === 'musics' || preg_match('~\Amusics/([^/]+)\z~', $page, $segments)) {
     $navigationCatalogue = true;
     $identifiantMusique = $segments[1] ?? null;

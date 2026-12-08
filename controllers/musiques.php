@@ -11,24 +11,34 @@ if (!in_array($methode, ['GET', 'HEAD'], true)) {
 
 require __DIR__ . '/../models/musique.php';
 
-$formatDuree = static fn (int $secondes): string => sprintf('%02d:%02d', intdiv($secondes, 60), $secondes % 60);
+if ($utilisateurConnecte) {
+    require __DIR__ . '/../models/bibliotheque.php';
+}
+
+$identifiant = $identifiantMusique === null
+    ? null
+    : filter_var($identifiantMusique, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$musique = false;
 
 try {
-    if ($identifiantMusique === null) {
-        $musiques = listerMusiques(connexionMusicode());
-        $musiqueAjoutee = !empty($_SESSION['ajout_musique']);
-        unset($_SESSION['ajout_musique']);
-        $vue = 'catalogue';
-        $titrePage = 'Catalogue des musiques';
-        return;
-    }
+    if ($identifiant !== false) {
+        $bd = connexionMusicode();
+        $collection = $utilisateurConnecte ? listerIdentifiantsBibliotheque($bd, (int) $utilisateurConnecte['id']) : [];
+        if ($identifiant === null) {
+            $musiques = listerMusiques($bd);
+            $musiqueAjoutee = !empty($_SESSION['ajout_musique']);
+            unset($_SESSION['ajout_musique']);
+            $vue = 'catalogue';
+            $titrePage = 'Catalogue des musiques';
+            return;
+        }
 
-    $identifiant = filter_var($identifiantMusique, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    $musique = $identifiant === false ? false : trouverMusique(connexionMusicode(), $identifiant);
-    if ($musique !== false) {
-        $vue = 'musique';
-        $titrePage = $musique['titre'];
-        return;
+        $musique = trouverMusique($bd, $identifiant);
+        if ($musique !== false) {
+            $vue = 'musique';
+            $titrePage = $musique['titre'];
+            return;
+        }
     }
 
     http_response_code(404);
