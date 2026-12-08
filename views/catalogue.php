@@ -1,6 +1,17 @@
 <main class="conteneur catalogue" id="contenu" tabindex="-1">
-    <h1>Catalogue des musiques</h1>
-    <p class="catalogue-intro">Découvrez les morceaux disponibles.</p>
+    <div class="catalogue-entete">
+        <div>
+            <h1>Catalogue des musiques</h1>
+            <p class="catalogue-intro">Découvrez les morceaux disponibles.</p>
+        </div>
+        <?php if ($utilisateurConnecte): ?>
+            <a class="bouton-musique" href="<?= $echapper($racine) ?>/musics/new">+ Nouvelle musique</a>
+        <?php endif; ?>
+    </div>
+
+    <?php if ($musiqueAjoutee): ?>
+        <p class="auth-message message-musique" role="status">Musique ajoutée au catalogue.</p>
+    <?php endif; ?>
 
     <?php if (!$musiques): ?>
         <p class="catalogue-vide">Le catalogue ne contient encore aucune musique.</p>

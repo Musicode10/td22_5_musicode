@@ -405,3 +405,88 @@ button {
         gap: .65rem;
     }
 }
+
+.catalogue-entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.catalogue-entete .catalogue-intro {
+    margin-bottom: .5rem;
+}
+
+.bouton-musique {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.25rem;
+    padding: .35rem .75rem;
+    border: 0;
+    border-radius: .4rem;
+    background: #086f9f;
+    color: #fff;
+    cursor: pointer;
+    font-size: .875rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.bouton-musique:hover {
+    filter: brightness(.94);
+}
+
+.message-musique {
+    border: 1px solid #cfe7f3;
+    background: #edf7fd;
+    color: #18476a;
+}
+
+.zone-ajout-musique {
+    max-width: 48rem;
+}
+
+.formulaire-musique .bouton-musique {
+    justify-self: start;
+    margin-top: .5rem;
+}
+
+.duree-musique-champs {
+    margin: .2rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.duree-musique-champs legend {
+    margin-bottom: .4rem;
+    padding: 0;
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.duree-musique-grille {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+}
+
+.duree-musique-grille > div {
+    width: 7rem;
+}
+
+.duree-musique-grille > span {
+    padding-top: .55rem;
+}
+
+.formulaire-musique .duree-musique-grille input:not([type="hidden"]) {
+    margin-bottom: .1rem;
+}
+
+.duree-musique-grille label {
+    color: var(--texte-discret);
+    font-size: .8rem;
+    font-weight: 400;
+}

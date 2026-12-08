@@ -56,6 +56,10 @@ if (in_array($page, $routesAuth, true)) {
     $vue = 'compte';
     $titrePage = 'Mon compte';
     require __DIR__ . '/controllers/compte.php';
+} elseif ($page === 'musics/new') {
+    $vue = 'ajout_musique';
+    $titrePage = 'Ajouter une musique';
+    require __DIR__ . '/controllers/ajout_musique.php';
 } elseif ($page === '' || $page === 'musics' || preg_match('~\Amusics/([^/]+)\z~', $page, $segments)) {
     $navigationCatalogue = true;
     $identifiantMusique = $segments[1] ?? null;
