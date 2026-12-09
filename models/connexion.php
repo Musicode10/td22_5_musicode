@@ -6,11 +6,11 @@ function connexionMusicode(): PDO
     Dotenv\Dotenv::createImmutable(dirname(__DIR__))->safeLoad();
 
     // les valeurs par défaut correspondent à la base Musicode sous XAMPP en local.
-    $hote = $_ENV['MUSICODE_DB_HOST'] ?? '127.0.0.1';
+    $hote = $_ENV['BDD_HOST'] ?? '127.0.0.1';
     $port = $_ENV['MUSICODE_DB_PORT'] ?? '3306';
-    $nom = $_ENV['MUSICODE_DB_NAME'] ?? 'Musicode';
-    $utilisateur = $_ENV['MUSICODE_DB_USER'] ?? 'root';
-    $motDePasse = $_ENV['MUSICODE_DB_PASSWORD'] ?? '';
+    $nom = $_ENV['BDD_NAME'] ?? 'Musicode';
+    $utilisateur = $_ENV['BDD_USER'] ?? 'root';
+    $motDePasse = $_ENV['BDD_PASSWORD'] ?? '';
 
     return new PDO("mysql:host={$hote};port={$port};dbname={$nom};charset=utf8mb4", $utilisateur, $motDePasse, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
