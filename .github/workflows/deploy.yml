@@ -1,17 +1,15 @@
 name: Déploiement FTPS
 
+# Déploie automatiquement à chaque push sur main (ou à la main depuis l'onglet Actions).
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-
-# laisse le transfert en cours se terminer avant le suivant.
+# Un seul déploiement à la fois : un nouveau push annule le précédent.
 concurrency:
   group: deploy-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -32,7 +30,8 @@ jobs:
       - name: Vérifier la syntaxe PHP
         run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -r -n1 php -l > /dev/null
 
-      - name: Installer les dépendances Composer
+      - name: Installer les dépendances Composer (si composer.json existe)
+        if: hashFiles('composer.json') != ''
         run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
       - name: Envoyer le site par FTPS
@@ -43,8 +42,10 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
+          # Tout le dépôt est publié à la racine du compte FTP, qui est la racine du site.
           local-dir: ./
           server-dir: ./
+          # Le .env est déjà sur le serveur : on ne l'envoie et ne l'écrase jamais.
           exclude: |
             **/.git*
             **/.git*/**
@@ -53,5 +54,3 @@ jobs:
             **/.env.*
             **/.DS_Store
             README.md
-            Musicode_BDD.sql
-            MCD_Musicode.pdf
