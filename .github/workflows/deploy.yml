@@ -1,0 +1,57 @@
+name: Déploiement FTPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# laisse le transfert en cours se terminer avant le suivant.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Vérification et envoi FTPS
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP 8.5 et Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          tools: composer:v2
+
+      - name: Vérifier la syntaxe PHP
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -r -n1 php -l > /dev/null
+
+      - name: Installer les dépendances Composer
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Envoyer le site par FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            **/.env
+            **/.env.*
+            **/.DS_Store
+            README.md
+            Musicode_BDD.sql
+            MCD_Musicode.pdf
